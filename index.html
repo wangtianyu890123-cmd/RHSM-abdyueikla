@@ -26,19 +26,27 @@
       .lock-err{color:var(--red);font-size:12px;margin-top:10px;min-height:18px}
       /* ===== 正文 ===== */
       #app{display:none;max-width:1200px;margin:0 auto;padding:24px 20px 60px}
-      header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+      header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
       header h1{font-size:22px;font-weight:700}
       header .sub{color:var(--sub);font-size:13px;margin-top:4px}
-      .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
-      .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+      .notice{display:none;margin-bottom:16px;padding:12px 16px;border:1px solid var(--amber);background:rgba(251,191,36,.08);color:#fde68a;border-radius:12px;font-size:13px;line-height:1.7}
+      .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+      @media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:520px){.kpis{grid-template-columns:1fr}}
+      .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px;cursor:pointer;transition:transform .15s,border-color .15s,background .15s;position:relative}
+      .kpi:hover{transform:translateY(-2px);border-color:var(--accent);background:#223149}
       .kpi .label{color:var(--sub);font-size:13px}
       .kpi .value{font-size:26px;font-weight:700;margin:6px 0 2px;letter-spacing:-.5px}
       .kpi .hint{font-size:12px;color:var(--sub)}
+      .kpi .more{font-size:12px;color:var(--accent);margin-top:6px;opacity:.9}
       .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
       @media(max-width:820px){.grid2{grid-template-columns:1fr}}
       .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-      .card h3{font-size:15px;margin-bottom:12px;font-weight:600;display:flex;align-items:center;gap:8px}
-      .card h3::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px}
+      .card h3{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+      .card h3::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px;flex:none}
+      .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+      .ghost-btn{background:transparent;border:1px solid var(--line);color:var(--accent);border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+      .ghost-btn:hover{border-color:var(--accent);background:rgba(56,189,248,.08)}
       .chart{width:100%;height:320px}
       .insight{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
       .insight h3{font-size:15px;margin-bottom:8px;color:var(--accent)}
@@ -48,6 +56,61 @@
       .foot{color:var(--sub);font-size:12px;text-align:center;margin-top:20px}
       .warn{border-color:var(--amber)!important}
       .warn .value{color:var(--amber)}
+      /* ===== 指标明细 ===== */
+      .section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+      .section-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px}
+      .section-head h2{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+      .section-head h2::before{content:"";width:4px;height:18px;background:var(--purple);border-radius:2px}
+      .section-sub{color:var(--sub);font-size:12px;margin-top:2px}
+      .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+      .tab{background:var(--panel2);border:1px solid var(--line);color:#cbd5e1;border-radius:999px;padding:5px 12px;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+      .tab:hover{border-color:var(--accent)}
+      .tab.active{background:var(--accent);border-color:var(--accent);color:#0f172a;font-weight:600}
+      .tab .cnt{background:rgba(148,163,184,.22);border-radius:999px;padding:0 6px;font-size:11px;min-width:20px;text-align:center}
+      .tab.active .cnt{background:rgba(15,23,42,.16)}
+      .detail-meta{color:var(--sub);font-size:13px;margin-bottom:10px;line-height:1.75}
+      .detail-meta b{color:var(--txt)}
+      .detail-meta b.hl{color:var(--accent)}
+      .detail-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+      .search{flex:1 1 240px;min-width:180px;max-width:420px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:13px;outline:none}
+      .search:focus{border-color:var(--accent)}
+      .sel{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:13px;outline:none}
+      .chip{background:var(--panel2);border:1px solid var(--line);color:#cbd5e1;border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+      .chip:hover{border-color:var(--accent)}
+      .chip.active{background:rgba(56,189,248,.16);border-color:var(--accent);color:var(--accent);font-weight:600}
+      .chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1;cursor:pointer;white-space:nowrap;user-select:none}
+      .chk input{accent-color:var(--accent);cursor:pointer}
+      .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+      .dt{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+      .dt th{background:#172033;color:var(--sub);font-weight:500;text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--line);position:sticky;top:0}
+      .dt td{padding:8px 10px;border-bottom:1px solid rgba(51,65,85,.65);vertical-align:top}
+      .dt tbody tr:last-child td{border-bottom:none}
+      .dt tbody tr:hover td{background:rgba(56,189,248,.04)}
+      .dt th.num,.dt td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+      .dt td.nowrap{white-space:nowrap}
+      .dt td.wrap{min-width:200px;max-width:380px;word-break:break-word}
+      .dt td.party{min-width:150px;max-width:240px;word-break:break-word}
+      .dt td.empty{text-align:center;color:var(--sub);padding:32px 10px;font-size:13px}
+      .dt .subtext{display:block;color:var(--sub);font-size:11px;margin-top:1px}
+      .dt tr.clickable{cursor:pointer}
+      .expand-icon{display:inline-block;width:14px;color:var(--accent);font-size:12px}
+      .subrow td{background:#162033!important;padding:10px 14px!important}
+      .dt.nested{min-width:560px;font-size:12px}
+      .dt.nested th{background:#1b2940}
+      .badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;border:1px solid transparent;white-space:nowrap;line-height:1.6}
+      .b-green{background:rgba(52,211,153,.12);color:var(--green);border-color:rgba(52,211,153,.35)}
+      .b-amber{background:rgba(251,191,36,.12);color:var(--amber);border-color:rgba(251,191,36,.35)}
+      .b-red{background:rgba(248,113,113,.12);color:var(--red);border-color:rgba(248,113,113,.35)}
+      .b-blue{background:rgba(56,189,248,.12);color:var(--accent);border-color:rgba(56,189,248,.35)}
+      .b-purple{background:rgba(167,139,250,.12);color:var(--purple);border-color:rgba(167,139,250,.35)}
+      .b-gray{background:rgba(148,163,184,.12);color:#cbd5e1;border-color:rgba(148,163,184,.3)}
+      .pager{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:10px;font-size:12px;color:var(--sub);flex-wrap:wrap}
+      .pager button{background:var(--panel2);border:1px solid var(--line);color:#cbd5e1;border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer}
+      .pager button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+      .pager button:disabled{opacity:.35;cursor:not-allowed}
+      .rules{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--sub);font-size:12px;line-height:1.9}
+      .rules b{color:#cbd5e1}
+      .rules ul{padding-left:18px}
     </style>
     </head>
     <body>
@@ -58,7 +121,7 @@
         <h2>经营数据 · 访问受限</h2>
         <p>请输入访问密码</p>
         <input id="pwd" type="password" placeholder="••••••" autocomplete="off">
-        <button onclick="unlock()">解锁查看</button>
+        <button id="unlockBtn" onclick="unlock()">解锁查看</button>
         <div class="lock-err" id="lockErr"></div>
       </div>
     </div>
@@ -67,19 +130,56 @@
       <header>
         <div>
           <h1>经营数据汇总分析</h1>
-          <div class="sub">数据截止：2026-12-26 00:50 · 自动生成</div>
+          <div class="sub">数据截止：2026-12-26 10:37 · 自动生成 · 含指标明细条目</div>
         </div>
       </header>
+    
+      <div class="notice" id="notice"></div>
     
       <div class="kpis" id="kpis"></div>
     
       <div class="grid2">
-        <div class="card"><h3>未来30天支出预测</h3><div class="chart" id="cExpense"></div></div>
-        <div class="card"><h3>应收账款 · 未收款</h3><div class="chart" id="cReceivable"></div></div>
+        <div class="card">
+          <div class="card-head"><h3>未来30天支出预测</h3><button class="ghost-btn" onclick="openDetail('forecast')">查看明细</button></div>
+          <div class="chart" id="cExpense"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>应收账款 · 未收款</h3><button class="ghost-btn" onclick="openDetail('receivable')">查看明细</button></div>
+          <div class="chart" id="cReceivable"></div>
+        </div>
       </div>
       <div class="grid2">
-        <div class="card"><h3>应付账款 · 未付款</h3><div class="chart" id="cPayable"></div></div>
-        <div class="card"><h3>订单执行与超限风险</h3><div class="chart" id="cOrder"></div></div>
+        <div class="card">
+          <div class="card-head"><h3>应付账款 · 未付款</h3><button class="ghost-btn" onclick="openDetail('payable')">查看明细</button></div>
+          <div class="chart" id="cPayable"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>订单执行与超限风险</h3><button class="ghost-btn" onclick="openDetail('quota')">查看明细</button></div>
+          <div class="chart" id="cOrder"></div>
+        </div>
+      </div>
+    
+      <div class="section" id="detailSection">
+        <div class="section-head">
+          <div>
+            <h2>指标明细</h2>
+            <div class="section-sub">点击上方指标卡、图表柱条/饼块或下方页签，查看对应指标背后的数据条目；支持关键词搜索与分页</div>
+          </div>
+        </div>
+        <div class="tabs" id="detailTabs"></div>
+        <div id="detailPanel"></div>
+        <div class="rules">
+          <b>口径说明</b>
+          <ul>
+            <li><b>应收账款</b>：对账类型含“客户”且未收金额 &gt; 0 的对账单；柱状图仅展示金额前 10 条，明细表展示全部。</li>
+            <li><b>应付账款</b>：对账类型含“供应商”且未付金额 &gt; 0 的对账单；柱状图仅展示金额前 10 条，明细表展示全部。</li>
+            <li><b>未来30天支出预测</b>：以供应商订货单产品明细为基数，按“项目编号 + 产品ID”匹配采购合同的结算周期与结算比例，支付日落在未来 30 天内的计入预测。</li>
+            <li><b>订单执行与超限</b>：按“项目编号 + 产品ID”汇总已签销售合同数量与客户订货累计数量，上限 = 已签数量 × 120%；未匹配到已签销售合同的列为“未签合同”并计入超限风险。</li>
+            <li><b>未完成流程事项</b>：行政管理 6 个流程表单中 flowState ≠ 1（未流转完成）的记录。</li>
+            <li><b>本期退货</b>：退货单按供应商编号是否为空区分“客户退货 / 退供应商”，数量取自退货单产品明细。</li>
+            <li><b>送货未对账</b>：送货单明细数量先冲减退货数量，净送货量 &gt; 0 且对账情况为空的计入未对账。</li>
+          </ul>
+        </div>
       </div>
     
       <div id="insights"></div>
@@ -89,62 +189,571 @@
     
     <script>
     const PASS_HASH = "9113a57d0e5a955c303827a6b8c38ffa2428ea8577ba058af46ad61d240389de";
-    const DATA = {"kpi": {"receivable": 0, "payable": 0, "forecast30": 0.0, "pending_flows": 13, "open_orders": 0, "return_qty": 0.0}, "forecast_daily": {"dates": [], "values": []}, "receivable_top": {"names": [], "values": []}, "payable_top": {"names": [], "values": []}, "order_stat": {"normal": 0, "warn": 0, "over": 0}, "return_stat": {"customer": 0.0, "supplier": 0.0}, "insights": [{"title": "行政管理", "content": "未完成流程事项13项，数量偏高，存在审批积压与执行延误风险，建议逐项明确责任人与完成时限。"}, {"title": "应收账款", "content": "应收未收总额为0，无欠款客户，回款风险低；建议保持对账与账期监控，防止新增逾期。"}, {"title": "应付账款与支出", "content": "应付未付与未来30天预计支出均为0，短期无付款压力；建议预留资金缓冲并跟踪后续支出计划。"}, {"title": "订单执行与超限风险", "content": "订单超限统计均为0，无超120%上限风险；客户及供应商退货件数均为0，执行正常，建议持续监控。"}]};
+    const DATA = {"kpi": {"receivable": 0, "payable": 0, "forecast30": 0.0, "pending_flows": 13, "open_orders": 0, "return_qty": 0.0, "not_cust_recon": 0, "not_supp_recon": 0}, "forecast_daily": {"dates": [], "values": []}, "forecast_detail": [], "receivable_top": {"names": [], "values": []}, "receivable_detail": [], "payable_top": {"names": [], "values": []}, "payable_detail": [], "order_stat": {"normal": 0, "warn": 0, "over": 0}, "quota_detail": [], "return_stat": {"customer": 0.0, "supplier": 0.0}, "return_detail": [], "admin_flows": [{"name": "公文流转", "pending": 3, "total": 3}, {"name": "用印审批", "pending": 2, "total": 2}, {"name": "议题报送", "pending": 8, "total": 8}, {"name": "事项审批", "pending": 0, "total": 0}, {"name": "请假申请", "pending": 0, "total": 1}, {"name": "出差申请", "pending": 0, "total": 0}], "admin_detail": [{"flow": "公文流转", "sn": "GW(2026)00004号", "title": "信访台账", "creator": "蔡方艳", "create_time": "2026-12-25 16:32", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00010号", "title": "支付招标代理费", "creator": "兰乾俊", "create_time": "2026-12-25 16:27", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00009号", "title": "关于遴选产品检测机构事宜", "creator": "刘晓", "create_time": "2026-12-25 11:20", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00008号", "title": "关于仁怀市公共停车场新能源充电桩配套建设项目电缆销售合同事宜", "creator": "刘晓", "create_time": "2026-12-25 09:28", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00007号", "title": "关于支付贵州勤达工程管理有限公司咨询代理费用事宜", "creator": "刘晓", "create_time": "2026-12-25 09:20", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00006号", "title": "关于支付G212仁怀市茅台至从来段公路回迁安置小区建设项目甲供材（瓷砖，防盗门）中标代理费事宜", "creator": "刘晓", "create_time": "2026-12-25 09:13", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00005号", "title": "关于支付贵阳市南明区应利工程设计咨询工作室咨询服务事宜", "creator": "刘晓", "create_time": "2026-12-25 09:07", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00004号", "title": "15次补录议题", "creator": "王柏林", "create_time": "2026-12-25 09:02", "flow_state": "0"}, {"flow": "公文流转", "sn": "GW(2026)00003号", "title": "2026-864关于2026年11月份全市信访形势暨民生领域信访问题集中治理情况的报告", "creator": "陈子怡", "create_time": "2026-12-24 10:56", "flow_state": "0"}, {"flow": "用印审批", "sn": "YZ(2026)00002号", "title": "颐康养老院衣柜采购对账单", "creator": "梅旭", "create_time": "2026-12-23 14:55", "flow_state": "0"}, {"flow": "用印审批", "sn": "YZ(2026)00001号", "title": "贵州省仁怀市俊承仓储服务建设项目坐便器、水箱等采购合同", "creator": "梅旭", "create_time": "2026-12-22 15:24", "flow_state": "0"}, {"flow": "公文流转", "sn": "GW(2026)00002号", "title": "参股、控股企业督导问题清单", "creator": "陈子怡", "create_time": "2026-12-22 15:22", "flow_state": "0"}, {"flow": "议题报送", "sn": "YTBS(2026)00003号", "title": "以酒化债业务", "creator": "兰乾俊", "create_time": "2026-12-22 11:23", "flow_state": "0"}], "order_detail": {"cust": [], "supp": []}, "delivery_stat": {"not_cust": 0, "not_supp": 0, "total": 0}, "delivery_detail": [], "insights": [{"title": "行政管理", "content": "未完成流程事项13项，数量偏高，存在审批积压与执行延误风险，建议逐项明确责任人与完成时限。"}, {"title": "应收账款", "content": "应收未收总额为0，无逾期回款压力；数据未列重点客户，建议保持对账与回款跟踪机制。"}, {"title": "应付账款与支出", "content": "应付未付及未来30天预计支出均为0，短期无付款压力；建议预留资金缓冲并持续监控后续支出。"}, {"title": "订单执行与超限风险", "content": "订单超限统计均为0，无超120%上限风险；客户及供应商退货件数均为0，执行正常，建议保持监控。"}]};
     
-    async function sha256(str){
-      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    function arr(v){ return Array.isArray(v) ? v : []; }
+    const D = {
+      forecast: arr(DATA.forecast_detail),
+      receivable: arr(DATA.receivable_detail),
+      payable: arr(DATA.payable_detail),
+      quota: arr(DATA.quota_detail),
+      admin: arr(DATA.admin_detail),
+      adminFlows: arr(DATA.admin_flows),
+      returns: arr(DATA.return_detail),
+      deliveries: arr(DATA.delivery_detail),
+      orders: { cust: arr(DATA.order_detail && DATA.order_detail.cust), supp: arr(DATA.order_detail && DATA.order_detail.supp) }
+    };
+    
+    const state = { tab:'forecast', kw:'', status:'all', flow:'all', topOnly:false, orderSide:'cust', returnDir:'all', onlyUnreconciled:true, page:1, pageSize:10, openOrder:'' };
+    
+    function sha256Sync(str){
+      const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+      const bytes=[];
+      const s=String(str);
+      for(let i=0;i<s.length;i++){
+        let c=s.charCodeAt(i);
+        if(c<128) bytes.push(c);
+        else if(c<2048) bytes.push(192|(c>>6),128|(c&63));
+        else if(c>=0xD800&&c<=0xDBFF&&i+1<s.length){
+          const c2=s.charCodeAt(++i);
+          const cp=0x10000+((c-0xD800)<<10)+(c2-0xDC00);
+          bytes.push(240|(cp>>18),128|((cp>>12)&63),128|((cp>>6)&63),128|(cp&63));
+        } else bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63));
+      }
+      const bitLen=bytes.length*8;
+      bytes.push(128);
+      while(bytes.length%64!==56) bytes.push(0);
+      const hi=Math.floor(bitLen/4294967296)>>>0, lo=bitLen>>>0;
+      bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+      let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;
+      const w=new Array(64);
+      for(let i=0;i<bytes.length;i+=64){
+        for(let t=0;t<16;t++){
+          w[t]=((bytes[i+t*4]<<24)|(bytes[i+t*4+1]<<16)|(bytes[i+t*4+2]<<8)|bytes[i+t*4+3])>>>0;
+        }
+        for(let t=16;t<64;t++){
+          const x=w[t-15], y=w[t-2];
+          const s0=(((x>>>7)|(x<<25))^((x>>>18)|(x<<14))^(x>>>3))>>>0;
+          const s1=(((y>>>17)|(y<<15))^((y>>>19)|(y<<13))^(y>>>10))>>>0;
+          w[t]=(w[t-16]+s0+w[t-7]+s1)>>>0;
+        }
+        let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;
+        for(let t=0;t<64;t++){
+          const S1=(((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)))>>>0;
+          const ch=((e&f)^((~e)&g))>>>0;
+          const temp1=(h+S1+ch+K[t]+w[t])>>>0;
+          const S0=(((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)))>>>0;
+          const maj=((a&b)^(a&c)^(b&c))>>>0;
+          const temp2=(S0+maj)>>>0;
+          h=g;g=f;f=e;e=(d+temp1)>>>0;d=c;c=b;b=a;a=(temp1+temp2)>>>0;
+        }
+        h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
+        h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
+      }
+      return [h0,h1,h2,h3,h4,h5,h6,h7].map(x=>('00000000'+(x>>>0).toString(16)).slice(-8)).join('');
     }
+    async function sha256(str){
+      try{
+        if(window.crypto && crypto.subtle && typeof TextEncoder!=='undefined'){
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+          return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+        }
+      }catch(e){ /* 非安全上下文等场景走纯 JS 兜底 */ }
+      return sha256Sync(String(str));
+    }
+    let unlocking=false;
     async function unlock(){
-      const v = document.getElementById('pwd').value;
-      const h = await sha256(v);
-      if(h === PASS_HASH){
-        document.getElementById('lock').style.display='none';
-        document.getElementById('app').style.display='block';
-        render();
-      } else {
-        document.getElementById('lockErr').textContent='密码错误，请重试';
-        document.getElementById('pwd').value='';
+      const errEl=document.getElementById('lockErr');
+      const btn=document.getElementById('unlockBtn');
+      if(unlocking) return;
+      unlocking=true;
+      try{
+        errEl.textContent='正在验证…';
+        if(btn){ btn.disabled=true; btn.textContent='验证中…'; }
+        const v = document.getElementById('pwd').value;
+        const h = await sha256(v);
+        if(h === PASS_HASH){
+          errEl.textContent='';
+          document.getElementById('lock').style.display='none';
+          document.getElementById('app').style.display='block';
+          render();
+        } else {
+          errEl.textContent='密码错误，请重试';
+          document.getElementById('pwd').value='';
+          document.getElementById('pwd').focus();
+        }
+      }catch(e){
+        errEl.textContent='解锁异常：'+(e.message||String(e));
+      } finally {
+        unlocking=false;
+        if(btn){ btn.disabled=false; btn.textContent='解锁查看'; }
       }
     }
     document.getElementById('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
     
+    function esc(v){
+      return String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function isNum(n){ return n!==null && n!==undefined && n!=='' && !isNaN(Number(n)); }
     function fmt(n){
-      if(n==null||isNaN(n)) return '—';
+      if(!isNum(n)) return '—';
       const v=Number(n);
       if(Math.abs(v)>=100000000) return (v/100000000).toFixed(2)+' 亿';
       if(Math.abs(v)>=10000) return (v/10000).toFixed(2)+' 万';
       return v.toLocaleString('zh-CN',{maximumFractionDigits:2});
     }
+    function num(n, d){
+      if(!isNum(n)) return '—';
+      const digits = (d===undefined ? 2 : d);
+      return Number(n).toLocaleString('zh-CN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+    }
+    function money(n, d){ return isNum(n) ? '¥'+num(n,d===undefined?2:d) : '—'; }
+    function pct(r){ return isNum(r) ? (Number(r)*100).toFixed(1)+'%' : '—'; }
+    function badge(text, cls){ return `<span class="badge ${cls||'b-gray'}">${esc(text)}</span>`; }
+    function quotaBadge(s){
+      const map={'正常':'b-green','接近超限':'b-amber','已超限':'b-red','未签合同':'b-purple'};
+      return badge(s, map[s]||'b-gray');
+    }
+    function reconBadge(v, pendingFlag){
+      if(pendingFlag) return `<span class="badge b-amber" title="${esc(v||'')}">未对账</span>`;
+      return `<span class="badge b-green" title="${esc(v||'')}">已对账</span>`;
+    }
+    function kwMatch(obj, kw){
+      if(!kw) return true;
+      let s='';
+      try{ s=JSON.stringify(obj); }catch(e){ s=String(obj); }
+      return s.toLowerCase().indexOf(kw) >= 0;
+    }
+    
+    /* ==================== 指标明细：页签与渲染 ==================== */
+    const TABS = [
+      {id:'forecast', label:'未来30天支出预测'},
+      {id:'receivable', label:'应收账款'},
+      {id:'payable', label:'应付账款'},
+      {id:'quota', label:'订单执行与超限'},
+      {id:'admin', label:'未完成流程'},
+      {id:'orders', label:'在途订货单'},
+      {id:'returns', label:'本期退货'},
+      {id:'delivery', label:'送货对账'}
+    ];
+    function tabCount(id){
+      switch(id){
+        case 'forecast': return D.forecast.length;
+        case 'receivable': return D.receivable.length;
+        case 'payable': return D.payable.length;
+        case 'quota': return D.quota.length;
+        case 'admin': return D.admin.length;
+        case 'orders': return D.orders.cust.length + D.orders.supp.length;
+        case 'returns': return D.returns.length;
+        case 'delivery': return D.deliveries.filter(x=>x.not_cust||x.not_supp).length;
+        default: return 0;
+      }
+    }
+    function renderTabs(){
+      document.getElementById('detailTabs').innerHTML = TABS.map(t=>
+        `<button class="tab ${state.tab===t.id?'active':''}" onclick="selectTab('${t.id}')">${esc(t.label)}<span class="cnt">${tabCount(t.id)}</span></button>`
+      ).join('');
+    }
+    function resetFilters(id, opts){
+      state.tab=id;
+      state.kw=''; state.status='all'; state.flow='all'; state.topOnly=false;
+      state.returnDir='all'; state.onlyUnreconciled=true; state.page=1; state.openOrder='';
+      if(id==='orders') state.orderSide='cust';
+      if(opts){
+        Object.keys(opts).forEach(k=>{ if(opts[k]!==undefined) state[k]=opts[k]; });
+      }
+    }
+    function selectTab(id, scroll){
+      resetFilters(id, null);
+      renderTabs(); renderDetail();
+      if(scroll){ const el=document.getElementById('detailSection'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+    function openDetail(id, opts){
+      resetFilters(id, opts||null);
+      renderTabs(); renderDetail();
+      const el=document.getElementById('detailSection'); if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    function setTopOnly(v){ state.topOnly=!!v; state.page=1; renderDetail(); }
+    function setStatus(v){ state.status=v; state.page=1; renderDetail(); }
+    function setFlow(v){ state.flow=v; state.page=1; renderDetail(); }
+    function setOrderSide(v){ state.orderSide=v; state.page=1; state.openOrder=''; renderDetail(); }
+    function setReturnDir(v){ state.returnDir=v; state.page=1; renderDetail(); }
+    function setOnlyUnreconciled(v){ state.onlyUnreconciled=!!v; state.page=1; renderDetail(); }
+    function onSearch(v){ state.kw=v; state.page=1; state.openOrder=''; renderDetailBody(); }
+    function goPage(delta){
+      const total = currentRows().length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      state.page = Math.min(Math.max(1, state.page + delta), totalPages);
+      renderDetailBody();
+    }
+    function toggleOrder(i){
+      const k=String(i);
+      state.openOrder = state.openOrder===k ? '' : k;
+      renderDetailBody();
+    }
+    
+    function metaHtml(){
+      const k = DATA.kpi || {};
+      switch(state.tab){
+        case 'forecast': {
+          const fd = DATA.forecast_daily || {dates:[]};
+          const span = (fd.dates && fd.dates.length) ? `（${esc(fd.dates[0])} 至 ${esc(fd.dates[fd.dates.length-1])}）` : '';
+          return `未来30天预计支出合计 <b class="hl">${money(k.forecast30)}</b>${span} · 共 <b>${D.forecast.length}</b> 笔预测明细`;
+        }
+        case 'receivable':
+          return `应收未收合计 <b class="hl">${money(k.receivable)}</b> · 共 <b>${D.receivable.length}</b> 条未收对账单；柱状图仅展示金额前 10 名`;
+        case 'payable':
+          return `应付未付合计 <b class="hl">${money(k.payable)}</b> · 共 <b>${D.payable.length}</b> 条未付对账单；柱状图仅展示金额前 10 名`;
+        case 'quota': {
+          const c={'正常':0,'接近超限':0,'已超限':0,'未签合同':0};
+          D.quota.forEach(x=>{ c[x.status]=(c[x.status]||0)+1; });
+          return `共 <b>${D.quota.length}</b> 项“项目+产品”校验：正常 <b>${c['正常']}</b> · 接近超限 <b>${c['接近超限']}</b> · 已超限 <b>${c['已超限']}</b> · 未签合同 <b>${c['未签合同']}</b>（后两类计入超限风险）`;
+        }
+        case 'admin': {
+          const parts = D.adminFlows.map(f=>`${esc(f.name)} <b>${f.pending}</b>${f.error?'（读取失败）':''}`);
+          return `未完成流程事项共 <b class="hl">${D.admin.length}</b> 项　|　${parts.join(' · ')}`;
+        }
+        case 'orders':
+          return `客户订货单 <b>${D.orders.cust.length}</b> 张 · 供应商订货单 <b>${D.orders.supp.length}</b> 张；点击行首箭头可展开产品明细`;
+        case 'returns': {
+          const rs = DATA.return_stat || {};
+          return `客户退货 <b class="hl">${num(rs.customer,0)}</b> 件 · 退供应商 <b class="hl">${num(rs.supplier,0)}</b> 件 · 共 <b>${D.returns.length}</b> 张退货单`;
+        }
+        case 'delivery': {
+          const ds = DATA.delivery_stat || {};
+          return `送货单共 <b>${ds.total||0}</b> 张 · 未客户对账 <b class="hl">${ds.not_cust||0}</b> 单 · 未供应商对账 <b class="hl">${ds.not_supp||0}</b> 单；退货量已冲减送货量`;
+        }
+        default: return '';
+      }
+    }
+    function toolbarHtml(){
+      const kwInput = `<input class="search" id="detailSearch" placeholder="搜索当前页签明细（单号 / 名称 / 项目 / 产品…）" value="${esc(state.kw)}" oninput="onSearch(this.value)">`;
+      let extra='';
+      if(state.tab==='receivable' || state.tab==='payable'){
+        extra += `<label class="chk"><input type="checkbox" ${state.topOnly?'checked':''} onchange="setTopOnly(this.checked)"> 仅看图表 Top10</label>`;
+      } else if(state.tab==='quota'){
+        const chips=[['all','全部'],['正常','正常'],['接近超限','接近超限'],['__over__','超限风险(含未签)'],['已超限','已超限'],['未签合同','未签合同']];
+        extra += chips.map(c=>`<button class="chip ${state.status===c[0]?'active':''}" onclick="setStatus('${c[0]}')">${esc(c[1])}</button>`).join('');
+      } else if(state.tab==='admin'){
+        const opts = ['<option value="all">全部流程类型</option>'].concat(D.adminFlows.map((f,i)=>
+          `<option value="${i}" ${state.flow===String(i)?'selected':''}>${esc(f.name)}（待办 ${f.pending}）</option>`
+        )).join('');
+        extra += `<select class="sel" onchange="setFlow(this.value)">${opts}</select>`;
+      } else if(state.tab==='orders'){
+        extra += `<button class="chip ${state.orderSide==='cust'?'active':''}" onclick="setOrderSide('cust')">客户订货单（${D.orders.cust.length}）</button>`;
+        extra += `<button class="chip ${state.orderSide==='supp'?'active':''}" onclick="setOrderSide('supp')">供应商订货单（${D.orders.supp.length}）</button>`;
+      } else if(state.tab==='returns'){
+        extra += ['all','客户退货','退供应商'].map(v=>
+          `<button class="chip ${state.returnDir===v?'active':''}" onclick="setReturnDir('${v}')">${v==='all'?'全部':esc(v)}</button>`
+        ).join('');
+      } else if(state.tab==='delivery'){
+        extra += `<label class="chk"><input type="checkbox" ${state.onlyUnreconciled?'checked':''} onchange="setOnlyUnreconciled(this.checked)"> 仅看未对账（任一侧）</label>`;
+      }
+      return kwInput + extra;
+    }
+    function renderDetail(){
+      document.getElementById('detailPanel').innerHTML =
+        `<div class="detail-meta">${metaHtml()}</div>
+         <div class="detail-toolbar">${toolbarHtml()}</div>
+         <div id="detailBody"></div>`;
+      renderDetailBody();
+    }
+    function renderDetailBody(){
+      const body = document.getElementById('detailBody');
+      if(!body) return;
+      const kw = state.kw.trim().toLowerCase();
+      let rows = currentRows();
+      const total = rows.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if(state.page > totalPages) state.page = totalPages;
+      if(state.page < 1) state.page = 1;
+      const start = (state.page-1) * state.pageSize;
+      const pageRows = rows.slice(start, start + state.pageSize);
+    
+      let inner='';
+      if(state.tab==='forecast'){
+        inner = forecastTable(pageRows, total);
+      } else if(state.tab==='receivable' || state.tab==='payable'){
+        inner = statementTable(pageRows, state.tab==='receivable');
+      } else if(state.tab==='quota'){
+        inner = quotaTable(pageRows);
+      } else if(state.tab==='admin'){
+        inner = adminTable(pageRows);
+      } else if(state.tab==='orders'){
+        inner = ordersTable(rows, pageRows);
+      } else if(state.tab==='returns'){
+        inner = returnsTable(pageRows);
+      } else if(state.tab==='delivery'){
+        inner = deliveryTable(pageRows);
+      }
+      const pager = `<div class="pager"><span>共 ${total} 条 · 第 ${total?state.page:0} / ${total?totalPages:0} 页</span>
+        <button ${state.page<=1?'disabled':''} onclick="goPage(-1)">上一页</button>
+        <button ${state.page>=totalPages?'disabled':''} onclick="goPage(1)">下一页</button></div>`;
+      body.innerHTML = inner + pager;
+    }
+    
+    function currentRows(){
+      const kw = state.kw.trim().toLowerCase();
+      switch(state.tab){
+        case 'forecast':
+          return D.forecast.filter(r=>kwMatch(r, kw));
+        case 'receivable':
+          return D.receivable.filter(r=>(!state.topOnly || r.top) && kwMatch(r, kw));
+        case 'payable':
+          return D.payable.filter(r=>(!state.topOnly || r.top) && kwMatch(r, kw));
+        case 'quota':
+          return D.quota.filter(r=>{
+            if(state.status!=='all'){
+              if(state.status==='__over__'){ if(!(r.status==='已超限'||r.status==='未签合同')) return false; }
+              else if(r.status!==state.status) return false;
+            }
+            return kwMatch(r, kw);
+          });
+        case 'admin': {
+          let flowName=null;
+          if(state.flow!=='all'){ const f=D.adminFlows[Number(state.flow)]; flowName = f ? f.name : '__missing__'; }
+          return D.admin.filter(r=> (flowName===null || r.flow===flowName) && kwMatch(r, kw));
+        }
+        case 'orders': {
+          const list = D.orders[state.orderSide] || [];
+          return list.map((o,i)=>({o:o, i:i})).filter(x=>kwMatch(x.o, kw));
+        }
+        case 'returns': {
+          const out=[];
+          D.returns.forEach((r,ri)=>{
+            if(state.returnDir!=='all' && r.direction!==state.returnDir) return;
+            const items = arr(r.items);
+            if(!items.length){ out.push({_ri:ri,_ii:0,sn:r.sn,direction:r.direction,project:r.project,delivery_sn:r.delivery_sn,reason:r.reason,pid:'',name:'（无产品明细）',spec:'',qty:r.qty}); return; }
+            items.forEach((it,ii)=>out.push(Object.assign({_ri:ri,_ii:ii,sn:r.sn,direction:r.direction,project:r.project,delivery_sn:r.delivery_sn,reason:r.reason}, it)));
+          });
+          return out.filter(r=>kwMatch(r, kw));
+        }
+        case 'delivery': {
+          const out=[];
+          D.deliveries.forEach(d=>{
+            if(state.onlyUnreconciled && !(d.not_cust || d.not_supp)) return;
+            const items = arr(d.items);
+            if(!items.length){ out.push(Object.assign({}, d, {name:'（无产品明细）',spec:'',qty:0,cust_return:0,cust_net:0,supp_return:0,supp_net:0})); return; }
+            items.forEach(it=>out.push(Object.assign({}, d, it)));
+          });
+          return out.filter(r=>kwMatch(r, kw));
+        }
+        default: return [];
+      }
+    }
+    
+    function emptyRow(cols, text){ return `<tr><td colspan="${cols}" class="empty">${esc(text||'暂无明细数据')}</td></tr>`; }
+    
+    function forecastTable(rows, total){
+      const head = `<tr><th>预计付款日</th><th class="num">预计支出(元)</th><th>供应商</th><th>项目编号</th><th>产品名称 / 规格</th><th class="num">数量</th><th class="num">明细金额(元)</th><th>结算周期</th><th class="num">结算比例</th><th>采购合同</th><th>来源订货单</th><th>下单日期</th></tr>`;
+      const body = rows.length ? rows.map(r=>{
+        const prod = esc(r.product||'—') + (r.spec ? `<span class="subtext">${esc(r.spec)}</span>` : '');
+        const qty = isNum(r.qty) && Number(r.qty)!==0 ? `${num(r.qty,0)} ${esc(r.unit||'')}` : '—';
+        const cycleCell = r.matched ? badge(r.cycle||'其他','b-blue') : badge(r.cycle||'未匹配','b-red');
+        return `<tr>
+          <td class="nowrap">${esc(r.date||'—')}</td>
+          <td class="num" style="color:var(--purple);font-weight:600">${money(r.amount)}</td>
+          <td class="party">${esc(r.supplier||'—')}</td>
+          <td class="nowrap">${esc(r.project||'—')}</td>
+          <td class="wrap">${prod}</td>
+          <td class="num">${qty}</td>
+          <td class="num">${money(r.raw_amount)}</td>
+          <td class="nowrap">${cycleCell}</td>
+          <td class="num">${r.matched ? pct(r.ratio) : '—'}</td>
+          <td class="nowrap">${r.contract_sn ? esc(r.contract_sn) : badge('未匹配','b-red')}</td>
+          <td class="nowrap">${esc(r.order_sn||'—')}</td>
+          <td class="nowrap">${esc(r.order_date||'—')}</td>
+        </tr>`;
+      }).join('') : emptyRow(12, '未来30天内暂无预计支出（或供应商订货单/采购合同暂无数据）');
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    function statementTable(rows, isReceivable){
+      const cols=11;
+      const head = `<tr><th>图表排名</th><th>对账单编号</th><th>对账类型</th><th>项目编号</th><th>项目名称</th><th>相对方</th><th class="num">最终总金额(元)</th><th class="num">${isReceivable?'已收':'已付'}(元)</th><th class="num">${isReceivable?'未收':'未付'}(元)</th><th>账款状态</th><th>登记日期</th></tr>`;
+      const body = rows.length ? rows.map(r=>{
+        const rank = r.top ? badge('#'+r.rank, 'b-blue') : `<span style="color:var(--sub)">—</span>`;
+        const unpaidColor = isReceivable ? 'var(--red)' : 'var(--amber)';
+        return `<tr>
+          <td class="nowrap">${rank}</td>
+          <td class="nowrap">${esc(r.sn||'—')}</td>
+          <td>${badge(r.type||'—','b-gray')}</td>
+          <td class="nowrap">${esc(r.project||'—')}</td>
+          <td class="wrap">${esc(r.project_name||'—')}</td>
+          <td class="wrap">${esc(r.counterparty||'—')}</td>
+          <td class="num">${money(r.final_total)}</td>
+          <td class="num">${money(r.paid)}</td>
+          <td class="num" style="color:${unpaidColor};font-weight:600">${money(r.unpaid)}</td>
+          <td>${r.status ? badge(r.status,'b-blue') : '—'}</td>
+          <td class="nowrap">${esc(r.date||'—')}</td>
+        </tr>`;
+      }).join('') : emptyRow(cols, isReceivable ? '暂无未收款的对账单' : '暂无未付款的对账单');
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    function quotaTable(rows){
+      const cols=11;
+      const head = `<tr><th>状态</th><th>项目编号</th><th>产品名称</th><th>规格型号</th><th>产品ID</th><th class="num">销售合同已签数量</th><th class="num">累计订货数量</th><th class="num">上限(120%)</th><th class="num">订货/合同</th><th class="num">超出上限数量</th><th>说明</th></tr>`;
+      const body = rows.length ? rows.map(r=>{
+        let overQty=0;
+        if(r.status==='未签合同'){ overQty = Number(r.ordered_qty)||0; }
+        else { overQty = Math.max((Number(r.ordered_qty)||0) - (Number(r.cap)||0), 0); }
+        const note = r.status==='未签合同' ? '未匹配到已签销售合同' : (r.status==='已超限' ? '订货量超过合同量120%' : (r.status==='接近超限' ? '订货量超过合同量100%' : '在合同量允许范围内'));
+        return `<tr>
+          <td>${quotaBadge(r.status)}</td>
+          <td class="nowrap">${esc(r.project||'—')}</td>
+          <td class="wrap">${esc(r.product||'—')}</td>
+          <td>${esc(r.spec||'—')}</td>
+          <td class="nowrap">${esc(r.pid||'—')}</td>
+          <td class="num">${num(r.signed_qty,0)}</td>
+          <td class="num">${num(r.ordered_qty,0)}</td>
+          <td class="num">${num(r.cap,0)}</td>
+          <td class="num">${r.ratio===null||r.ratio===undefined ? badge('无合同','b-purple') : pct(r.ratio)}</td>
+          <td class="num" style="color:${overQty>0?'var(--red)':'var(--sub)'};font-weight:${overQty>0?600:400}">${num(overQty,0)}</td>
+          <td>${esc(note)}</td>
+        </tr>`;
+      }).join('') : emptyRow(cols, '暂无订单执行校验明细（客户订货单或销售合同暂无可匹配明细）');
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    function adminTable(rows){
+      const cols=6;
+      const head = `<tr><th>流程类型</th><th>单号</th><th>标题 / 事项</th><th>提交人</th><th>提交时间</th><th>状态</th></tr>`;
+      const body = rows.length ? rows.map(r=>`<tr>
+          <td>${badge(r.flow||'—','b-blue')}</td>
+          <td class="nowrap">${esc(r.sn||'—')}</td>
+          <td class="wrap">${esc(r.title||'—')}</td>
+          <td class="nowrap">${esc(r.creator||'—')}</td>
+          <td class="nowrap">${esc(r.create_time||'—')}</td>
+          <td>${badge('流转中','b-amber')}</td>
+        </tr>`).join('') : emptyRow(cols, '当前没有未完成流程事项');
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    function ordersTable(allRows, pageRows){
+      const isCust = state.orderSide==='cust';
+      const cols=6;
+      const head = `<tr><th>单号 / 展开</th><th>下单日期</th><th>项目编号</th><th>${isCust?'客户名称':'供应商名称'}</th><th class="num">含税总价款(元)</th><th class="num">明细项数</th></tr>`;
+      let body='';
+      if(!pageRows.length){
+        body = emptyRow(cols, `暂无${isCust?'客户':'供应商'}订货单明细`);
+      } else {
+        pageRows.forEach(x=>{
+          const o=x.o, i=x.i;
+          const open = state.openOrder===String(i);
+          const items = arr(o.items);
+          body += `<tr class="clickable" onclick="toggleOrder(${i})">
+            <td class="nowrap"><span class="expand-icon">${open?'▾':'▸'}</span>${esc(o.sn||'—')}</td>
+            <td class="nowrap">${esc(o.date||'—')}</td>
+            <td>${esc(o.project||'—')}</td>
+            <td class="wrap">${esc(o.party||'—')}</td>
+            <td class="num">${money(o.total)}</td>
+            <td class="num">${items.length}</td>
+          </tr>`;
+          if(open){
+            const rowsHtml = items.length ? items.map(it=>`<tr>
+                <td>${esc(it.name||'—')}</td>
+                <td>${esc(it.spec||'—')}</td>
+                <td class="nowrap">${esc(it.pid||'—')}</td>
+                <td class="num">${num(it.qty,0)}</td>
+                <td>${esc(it.unit||'—')}</td>
+                <td class="num">${money(it.price)}</td>
+                <td class="num">${money(it.amount)}</td>
+              </tr>`).join('') : `<tr><td colspan="7" class="empty">该订货单没有产品明细</td></tr>`;
+            body += `<tr class="subrow"><td colspan="${cols}">
+              <table class="dt nested"><thead><tr><th>产品名称</th><th>规格型号</th><th>产品ID</th><th class="num">数量</th><th>单位</th><th class="num">含税单价(元)</th><th class="num">含税总价(元)</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+            </td></tr>`;
+          }
+        });
+      }
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    function returnsTable(rows){
+      const cols=9;
+      const head = `<tr><th>退货单号</th><th>方向</th><th>项目编号</th><th>关联送货单号</th><th>退货原因</th><th>产品名称</th><th>规格型号</th><th>产品ID</th><th class="num">退货数量</th></tr>`;
+      const body = rows.length ? rows.map(r=>`<tr>
+          <td class="nowrap">${esc(r.sn||'—')}</td>
+          <td>${badge(r.direction||'—', r.direction==='退供应商'?'b-purple':'b-red')}</td>
+          <td>${esc(r.project||'—')}</td>
+          <td class="nowrap">${esc(r.delivery_sn||'—')}</td>
+          <td class="wrap">${esc(r.reason||'—')}</td>
+          <td class="wrap">${esc(r.name||'—')}</td>
+          <td>${esc(r.spec||'—')}</td>
+          <td class="nowrap">${esc(r.pid||'—')}</td>
+          <td class="num">${num(r.qty,0)}</td>
+        </tr>`).join('') : emptyRow(cols, '暂无退货明细');
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    function deliveryTable(rows){
+      const cols=11;
+      const head = `<tr><th>送货单号</th><th>送货日期</th><th>项目编号</th><th>客户对账情况</th><th>供应商对账情况</th><th>产品名称</th><th>规格型号</th><th class="num">送货数量</th><th class="num">客户退 / 净送货</th><th class="num">供应商退 / 净送货</th><th>标记</th></tr>`;
+      const body = rows.length ? rows.map(r=>{
+        const flags = (r.not_cust ? badge('未客户对账','b-amber')+' ' : '') + (r.not_supp ? badge('未供应商对账','b-purple')+' ' : '');
+        return `<tr>
+          <td class="nowrap">${esc(r.sn||'—')}</td>
+          <td class="nowrap">${esc(r.date||'—')}</td>
+          <td>${esc(r.project||'—')}</td>
+          <td>${reconBadge(r.cust_recon, r.not_cust)}</td>
+          <td>${reconBadge(r.supp_recon, r.not_supp)}</td>
+          <td class="wrap">${esc(r.name||'—')}</td>
+          <td>${esc(r.spec||'—')}</td>
+          <td class="num">${num(r.qty,0)}</td>
+          <td class="num">${num(r.cust_return,0)} / ${num(r.cust_net,0)}</td>
+          <td class="num">${num(r.supp_return,0)} / ${num(r.supp_net,0)}</td>
+          <td>${flags || badge('已对账','b-green')}</td>
+        </tr>`;
+      }).join('') : emptyRow(cols, '暂无符合条件的送货明细');
+      return `<div class="table-wrap"><table class="dt"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+    }
+    
+    /* ==================== 首页：KPI / 图表 / 洞察 ==================== */
     function render(){
+      const nt = document.getElementById('notice');
+      if(DATA.notice){ nt.style.display='block'; nt.textContent='提示：'+DATA.notice; }
+    
       // KPI
-      const k = DATA.kpi;
+      const k = DATA.kpi || {};
       const kpis=[
-        {label:'应收未收总额', value:fmt(k.receivable), hint:'客户对账 · 未收>0', cls:k.receivable>0?'t-red':''},
-        {label:'应付未付总额', value:fmt(k.payable), hint:'供应商对账 · 未付>0', cls:k.payable>0?'t-amber':''},
-        {label:'未来30天预计支出', value:fmt(k.forecast30), hint:'按结算周期预测', cls:'t-purple'},
-        {label:'未完成流程事项', value:k.pending_flows, hint:'行政管理 · 流转中', cls:'t-amber'},
-        {label:'在途订货单', value:k.open_orders, hint:'客户+供应商订货单', cls:'t-green'},
-        {label:'本期退货', value:k.return_qty, hint:'客户退 '+DATA.return_stat.customer+' · 供应商退 '+DATA.return_stat.supplier, cls:'t-red'},
+        {label:'应收未收总额', value:fmt(k.receivable), hint:'客户对账 · 未收>0', cls:k.receivable>0?'t-red':'', tab:'receivable'},
+        {label:'应付未付总额', value:fmt(k.payable), hint:'供应商对账 · 未付>0', cls:k.payable>0?'t-amber':'', tab:'payable'},
+        {label:'未来30天预计支出', value:fmt(k.forecast30), hint:'按结算周期预测', cls:'t-purple', tab:'forecast'},
+        {label:'未完成流程事项', value:(k.pending_flows==null?'—':k.pending_flows), hint:'行政管理 · 流转中', cls:'t-amber', tab:'admin'},
+        {label:'在途订货单', value:(k.open_orders==null?'—':k.open_orders), hint:'客户+供应商订货单', cls:'t-green', tab:'orders'},
+        {label:'本期退货', value:(k.return_qty==null?'—':k.return_qty), hint:`客户退 ${num((DATA.return_stat||{}).customer,0)} · 供应商退 ${num((DATA.return_stat||{}).supplier,0)}`, cls:'t-red', tab:'returns'},
+        {label:'送货未客户对账', value:(k.not_cust_recon==null?0:k.not_cust_recon), hint:'送货单 · 客户侧', cls:'t-amber', tab:'delivery', opt:'cust'},
+        {label:'送货未供应商对账', value:(k.not_supp_recon==null?0:k.not_supp_recon), hint:'送货单 · 供应商侧', cls:'t-purple', tab:'delivery', opt:'supp'},
       ];
-      document.getElementById('kpis').innerHTML=kpis.map(x=>`<div class="kpi ${x.cls}"><div class="label">${x.label}</div><div class="value">${x.value}</div><div class="hint">${x.hint}</div></div>`).join('');
+      document.getElementById('kpis').innerHTML=kpis.map(x=>{
+        const optAttr = x.opt ? `,{onlyUnreconciled:true}` : '';
+        return `<div class="kpi ${x.cls}" role="button" tabindex="0" title="点击查看明细" onclick="openDetail('${x.tab}'${optAttr})">
+          <div class="label">${esc(x.label)}</div>
+          <div class="value">${esc(x.value)}</div>
+          <div class="hint">${esc(x.hint)}</div>
+          <div class="more">查看明细 →</div>
+        </div>`;
+      }).join('');
     
       const dark={textStyle:{color:'#94a3b8'},legend:{textStyle:{color:'#cbd5e1'}}};
+      const charts=[];
     
       // 未来30天支出
-      const ex=DATA.forecast_daily;
+      const ex=DATA.forecast_daily || {dates:[],values:[]};
       const exChart=echarts.init(document.getElementById('cExpense'));
       exChart.setOption(Object.assign({
         backgroundColor:'transparent',
         tooltip:{trigger:'axis',valueFormatter:v=>'¥'+fmt(v)},
-        grid:{left:60,right:20,top:30,bottom:30},
+        grid:{left:60,right:20,top:30,bottom:50},
         xAxis:{type:'category',data:ex.dates,axisLabel:{color:'#94a3b8',rotate:30}},
         yAxis:{type:'value',axisLabel:{color:'#94a3b8',formatter:v=>fmt(v)}},
-        series:[{name:'预计支出',type:'bar',data:ex.values,itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#a78bfa'},{offset:1,color:'#38bdf8'}]),borderRadius:[4,4,0,0]}}]
+        series:[{name:'预计支出',type:'bar',data:ex.values,barMaxWidth:36,itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#a78bfa'},{offset:1,color:'#38bdf8'}]),borderRadius:[4,4,0,0]}}]
       },dark));
+      exChart.on('click', p=>{ openDetail('forecast',{kw:p.name}); });
+      charts.push(exChart);
     
       // 应收
-      const rc=DATA.receivable_top;
+      const rc=DATA.receivable_top || {names:[],values:[]};
       const rcChart=echarts.init(document.getElementById('cReceivable'));
       rcChart.setOption(Object.assign({
         backgroundColor:'transparent',
@@ -152,11 +761,13 @@
         grid:{left:60,right:20,top:30,bottom:60},
         xAxis:{type:'category',data:rc.names,axisLabel:{color:'#94a3b8',rotate:30}},
         yAxis:{type:'value',axisLabel:{color:'#94a3b8',formatter:v=>fmt(v)}},
-        series:[{name:'未收金额',type:'bar',data:rc.values,itemStyle:{color:'#f87171',borderRadius:[4,4,0,0]}}]
+        series:[{name:'未收金额',type:'bar',data:rc.values,barMaxWidth:36,itemStyle:{color:'#f87171',borderRadius:[4,4,0,0]}}]
       },dark));
+      rcChart.on('click', p=>{ openDetail('receivable',{kw:rc.names[p.dataIndex]||''}); });
+      charts.push(rcChart);
     
       // 应付
-      const py=DATA.payable_top;
+      const py=DATA.payable_top || {names:[],values:[]};
       const pyChart=echarts.init(document.getElementById('cPayable'));
       pyChart.setOption(Object.assign({
         backgroundColor:'transparent',
@@ -164,15 +775,17 @@
         grid:{left:60,right:20,top:30,bottom:60},
         xAxis:{type:'category',data:py.names,axisLabel:{color:'#94a3b8',rotate:30}},
         yAxis:{type:'value',axisLabel:{color:'#94a3b8',formatter:v=>fmt(v)}},
-        series:[{name:'未付金额',type:'bar',data:py.values,itemStyle:{color:'#fbbf24',borderRadius:[4,4,0,0]}}]
+        series:[{name:'未付金额',type:'bar',data:py.values,barMaxWidth:36,itemStyle:{color:'#fbbf24',borderRadius:[4,4,0,0]}}]
       },dark));
+      pyChart.on('click', p=>{ openDetail('payable',{kw:py.names[p.dataIndex]||''}); });
+      charts.push(pyChart);
     
       // 订单
-      const od=DATA.order_stat;
+      const od=DATA.order_stat || {normal:0,warn:0,over:0};
       const odChart=echarts.init(document.getElementById('cOrder'));
       odChart.setOption(Object.assign({
         backgroundColor:'transparent',
-        tooltip:{trigger:'item'},
+        tooltip:{trigger:'item',formatter:p=>`${p.name}<br/>数量：${p.value}（${p.percent}%）`},
         legend:{bottom:0,textStyle:{color:'#cbd5e1'}},
         series:[{type:'pie',radius:['42%','68%'],center:['50%','44%'],
           label:{color:'#cbd5e1',formatter:'{b}: {c}'},
@@ -182,12 +795,24 @@
             {name:'已超限(>120%)',value:od.over,itemStyle:{color:'#f87171'}},
           ]}]
       },dark));
+      odChart.on('click', p=>{
+        const nm=String(p.name||'');
+        let st='all';
+        if(nm.indexOf('正常')>=0) st='正常';
+        else if(nm.indexOf('接近超限')>=0) st='接近超限';
+        else if(nm.indexOf('已超限')>=0) st='__over__';
+        openDetail('quota',{status:st});
+      });
+      charts.push(odChart);
+      window.addEventListener('resize',()=>{charts.forEach(c=>c.resize());});
     
-      window.addEventListener('resize',()=>{exChart.resize();rcChart.resize();pyChart.resize();odChart.resize();});
+      // 初始明细页签
+      renderTabs();
+      renderDetail();
     
       // 分析文案
-      const ins=DATA.insights||[];
-      document.getElementById('insights').innerHTML=ins.map(x=>`<div class="insight"><h3>${x.title}</h3><p>${x.content}</p></div>`).join('');
+      const ins=arr(DATA.insights);
+      document.getElementById('insights').innerHTML=ins.map(x=>`<div class="insight"><h3>${esc(x.title)}</h3><p>${esc(x.content)}</p></div>`).join('');
     }
     </script>
     </body>
