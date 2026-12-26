@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经营数据汇总分析</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+      :root{
+        --bg:#0f172a; --panel:#1e293b; --panel2:#263449; --line:#334155;
+        --txt:#e2e8f0; --sub:#94a3b8; --accent:#38bdf8; --green:#34d399;
+        --red:#f87171; --amber:#fbbf24; --purple:#a78bfa;
+      }
+      *{box-sizing:border-box;margin:0;padding:0}
+      body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6}
+      /* ===== 密码锁遮罩 ===== */
+      #lock{position:fixed;inset:0;background:radial-gradient(circle at 50% 30%,#1e293b,#0f172a);display:flex;align-items:center;justify-content:center;z-index:999}
+      .lock-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:40px 36px;width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+      .lock-box .icon{font-size:40px;margin-bottom:12px}
+      .lock-box h2{font-size:18px;margin-bottom:6px;font-weight:600}
+      .lock-box p{color:var(--sub);font-size:13px;margin-bottom:22px}
+      .lock-box input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-size:15px;outline:none;text-align:center;letter-spacing:4px}
+      .lock-box input:focus{border-color:var(--accent)}
+      .lock-box button{width:100%;margin-top:14px;padding:12px;border:none;border-radius:10px;background:var(--accent);color:#0f172a;font-size:15px;font-weight:600;cursor:pointer}
+      .lock-box button:hover{opacity:.9}
+      .lock-err{color:var(--red);font-size:12px;margin-top:10px;min-height:18px}
+      /* ===== 正文 ===== */
+      #app{display:none;max-width:1200px;margin:0 auto;padding:24px 20px 60px}
+      header{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+      header h1{font-size:22px;font-weight:700}
+      header .sub{color:var(--sub);font-size:13px;margin-top:4px}
+      .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+      .kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px}
+      .kpi .label{color:var(--sub);font-size:13px}
+      .kpi .value{font-size:26px;font-weight:700;margin:6px 0 2px;letter-spacing:-.5px}
+      .kpi .hint{font-size:12px;color:var(--sub)}
+      .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+      @media(max-width:820px){.grid2{grid-template-columns:1fr}}
+      .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+      .card h3{font-size:15px;margin-bottom:12px;font-weight:600;display:flex;align-items:center;gap:8px}
+      .card h3::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px}
+      .chart{width:100%;height:320px}
+      .insight{padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+      .insight h3{font-size:15px;margin-bottom:8px;color:var(--accent)}
+      .insight p{color:#cbd5e1;font-size:14px;white-space:pre-wrap}
+      .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:12px;margin-right:6px}
+      .t-red{color:var(--red)} .t-green{color:var(--green)} .t-amber{color:var(--amber)} .t-purple{color:var(--purple)}
+      .foot{color:var(--sub);font-size:12px;text-align:center;margin-top:20px}
+      .warn{border-color:var(--amber)!important}
+      .warn .value{color:var(--amber)}
+    </style>
+    </head>
+    <body>
+    
+    <div id="lock">
+      <div class="lock-box">
+        <div class="icon">🔒</div>
+        <h2>经营数据 · 访问受限</h2>
+        <p>请输入访问密码</p>
+        <input id="pwd" type="password" placeholder="••••••" autocomplete="off">
+        <button onclick="unlock()">解锁查看</button>
+        <div class="lock-err" id="lockErr"></div>
+      </div>
+    </div>
+    
+    <div id="app">
+      <header>
+        <div>
+          <h1>经营数据汇总分析</h1>
+          <div class="sub">数据截止：2026-12-26 00:28 · 自动生成</div>
+        </div>
+      </header>
+    
+      <div class="kpis" id="kpis"></div>
+    
+      <div class="grid2">
+        <div class="card"><h3>未来30天支出预测</h3><div class="chart" id="cExpense"></div></div>
+        <div class="card"><h3>应收账款 · 未收款</h3><div class="chart" id="cReceivable"></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><h3>应付账款 · 未付款</h3><div class="chart" id="cPayable"></div></div>
+        <div class="card"><h3>订单执行与超限风险</h3><div class="chart" id="cOrder"></div></div>
+      </div>
+    
+      <div id="insights"></div>
+    
+      <div class="foot">本报告由简道云自建插件 + DeepSeek 自动生成 · 数据仅供参考</div>
+    </div>
+    
+    <script>
+    const PASS_HASH = "9113a57d0e5a955c303827a6b8c38ffa2428ea8577ba058af46ad61d240389de";
+    const DATA = {"kpi": {"receivable": 0, "payable": 0, "forecast30": 0.0, "pending_flows": 13, "open_orders": 0, "return_qty": 0.0}, "forecast_daily": {"dates": [], "values": []}, "receivable_top": {"names": [], "values": []}, "payable_top": {"names": [], "values": []}, "order_stat": {"normal": 0, "warn": 0, "over": 0}, "return_stat": {"customer": 0.0, "supplier": 0.0}, "insights": [{"title": "行政管理", "content": "未完成流程事项13项，数量偏多，建议逐项明确责任人与完成时限，优先清理超期事项，防范流程积压风险。"}, {"title": "应收账款", "content": "应收未收总额为0，无逾期回款压力；数据未提供重点客户明细，建议持续跟踪账期，保持对账与催收机制。"}, {"title": "应付账款与支出", "content": "应付未付为0，未来30天预计支出为0，短期无付款压力；建议维持资金计划，预留流动性以应对突发支出。"}, {"title": "订单执行与超限风险", "content": "订单超限统计normal、warn、over均为0，无超120%上限风险；客户及供应商退货件数均为0，执行平稳，建议保持监控。"}]};
+    
+    async function sha256(str){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    }
+    async function unlock(){
+      const v = document.getElementById('pwd').value;
+      const h = await sha256(v);
+      if(h === PASS_HASH){
+        document.getElementById('lock').style.display='none';
+        document.getElementById('app').style.display='block';
+        render();
+      } else {
+        document.getElementById('lockErr').textContent='密码错误，请重试';
+        document.getElementById('pwd').value='';
+      }
+    }
+    document.getElementById('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+    
+    function fmt(n){
+      if(n==null||isNaN(n)) return '—';
+      const v=Number(n);
+      if(Math.abs(v)>=100000000) return (v/100000000).toFixed(2)+' 亿';
+      if(Math.abs(v)>=10000) return (v/10000).toFixed(2)+' 万';
+      return v.toLocaleString('zh-CN',{maximumFractionDigits:2});
+    }
+    function render(){
+      // KPI
+      const k = DATA.kpi;
+      const kpis=[
+        {label:'应收未收总额', value:fmt(k.receivable), hint:'客户对账 · 未收>0', cls:k.receivable>0?'t-red':''},
+        {label:'应付未付总额', value:fmt(k.payable), hint:'供应商对账 · 未付>0', cls:k.payable>0?'t-amber':''},
+        {label:'未来30天预计支出', value:fmt(k.forecast30), hint:'按结算周期预测', cls:'t-purple'},
+        {label:'未完成流程事项', value:k.pending_flows, hint:'行政管理 · 流转中', cls:'t-amber'},
+        {label:'在途订货单', value:k.open_orders, hint:'客户+供应商订货单', cls:'t-green'},
+        {label:'本期退货', value:k.return_qty, hint:'客户退 '+DATA.return_stat.customer+' · 供应商退 '+DATA.return_stat.supplier, cls:'t-red'},
+      ];
+      document.getElementById('kpis').innerHTML=kpis.map(x=>`<div class="kpi ${x.cls}"><div class="label">${x.label}</div><div class="value">${x.value}</div><div class="hint">${x.hint}</div></div>`).join('');
+    
+      const dark={textStyle:{color:'#94a3b8'},legend:{textStyle:{color:'#cbd5e1'}}};
+    
+      // 未来30天支出
+      const ex=DATA.forecast_daily;
+      const exChart=echarts.init(document.getElementById('cExpense'));
+      exChart.setOption(Object.assign({
+        backgroundColor:'transparent',
+        tooltip:{trigger:'axis',valueFormatter:v=>'¥'+fmt(v)},
+        grid:{left:60,right:20,top:30,bottom:30},
+        xAxis:{type:'category',data:ex.dates,axisLabel:{color:'#94a3b8',rotate:30}},
+        yAxis:{type:'value',axisLabel:{color:'#94a3b8',formatter:v=>fmt(v)}},
+        series:[{name:'预计支出',type:'bar',data:ex.values,itemStyle:{color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#a78bfa'},{offset:1,color:'#38bdf8'}]),borderRadius:[4,4,0,0]}}]
+      },dark));
+    
+      // 应收
+      const rc=DATA.receivable_top;
+      const rcChart=echarts.init(document.getElementById('cReceivable'));
+      rcChart.setOption(Object.assign({
+        backgroundColor:'transparent',
+        tooltip:{trigger:'axis',valueFormatter:v=>'¥'+fmt(v)},
+        grid:{left:60,right:20,top:30,bottom:60},
+        xAxis:{type:'category',data:rc.names,axisLabel:{color:'#94a3b8',rotate:30}},
+        yAxis:{type:'value',axisLabel:{color:'#94a3b8',formatter:v=>fmt(v)}},
+        series:[{name:'未收金额',type:'bar',data:rc.values,itemStyle:{color:'#f87171',borderRadius:[4,4,0,0]}}]
+      },dark));
+    
+      // 应付
+      const py=DATA.payable_top;
+      const pyChart=echarts.init(document.getElementById('cPayable'));
+      pyChart.setOption(Object.assign({
+        backgroundColor:'transparent',
+        tooltip:{trigger:'axis',valueFormatter:v=>'¥'+fmt(v)},
+        grid:{left:60,right:20,top:30,bottom:60},
+        xAxis:{type:'category',data:py.names,axisLabel:{color:'#94a3b8',rotate:30}},
+        yAxis:{type:'value',axisLabel:{color:'#94a3b8',formatter:v=>fmt(v)}},
+        series:[{name:'未付金额',type:'bar',data:py.values,itemStyle:{color:'#fbbf24',borderRadius:[4,4,0,0]}}]
+      },dark));
+    
+      // 订单
+      const od=DATA.order_stat;
+      const odChart=echarts.init(document.getElementById('cOrder'));
+      odChart.setOption(Object.assign({
+        backgroundColor:'transparent',
+        tooltip:{trigger:'item'},
+        legend:{bottom:0,textStyle:{color:'#cbd5e1'}},
+        series:[{type:'pie',radius:['42%','68%'],center:['50%','44%'],
+          label:{color:'#cbd5e1',formatter:'{b}: {c}'},
+          data:[
+            {name:'正常执行',value:od.normal,itemStyle:{color:'#34d399'}},
+            {name:'接近超限(>100%)',value:od.warn,itemStyle:{color:'#fbbf24'}},
+            {name:'已超限(>120%)',value:od.over,itemStyle:{color:'#f87171'}},
+          ]}]
+      },dark));
+    
+      window.addEventListener('resize',()=>{exChart.resize();rcChart.resize();pyChart.resize();odChart.resize();});
+    
+      // 分析文案
+      const ins=DATA.insights||[];
+      document.getElementById('insights').innerHTML=ins.map(x=>`<div class="insight"><h3>${x.title}</h3><p>${x.content}</p></div>`).join('');
+    }
+    </script>
+    </body>
+    </html>
+    
