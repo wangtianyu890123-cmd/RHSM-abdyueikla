@@ -67,7 +67,7 @@
       <header>
         <div>
           <h1>经营数据汇总分析</h1>
-          <div class="sub">数据截止：2026-12-26 00:29 · 自动生成</div>
+          <div class="sub">数据截止：2026-12-26 00:49 · 自动生成</div>
         </div>
       </header>
     
@@ -89,7 +89,7 @@
     
     <script>
     const PASS_HASH = "9113a57d0e5a955c303827a6b8c38ffa2428ea8577ba058af46ad61d240389de";
-    const DATA = {"kpi": {"receivable": 0, "payable": 0, "forecast30": 0.0, "pending_flows": 13, "open_orders": 0, "return_qty": 0.0}, "forecast_daily": {"dates": [], "values": []}, "receivable_top": {"names": [], "values": []}, "payable_top": {"names": [], "values": []}, "order_stat": {"normal": 0, "warn": 0, "over": 0}, "return_stat": {"customer": 0.0, "supplier": 0.0}, "insights": [{"title": "行政管理", "content": "未完成流程事项13项，数量偏高，存在审批积压与执行延误风险，建议明确责任人与时限，逐项清理。"}, {"title": "应收账款", "content": "应收未收总额为0，无欠款客户，回款风险低；建议保持对账与账期监控，防止新增逾期。"}, {"title": "应付账款与支出", "content": "应付未付为0，未来30天预计支出为0，短期无付款压力；建议预留资金并跟踪后续支出计划。"}, {"title": "订单执行与超限风险", "content": "订单超限统计均为0，无超120%上限情况；客户及供应商退货件数均为0，执行风险低，建议持续监控。"}]};
+    const DATA = {"kpi": {"receivable": 0, "payable": 0, "forecast30": 0.0, "pending_flows": 13, "open_orders": 0, "return_qty": 0.0}, "forecast_daily": {"dates": [], "values": []}, "receivable_top": {"names": [], "values": []}, "payable_top": {"names": [], "values": []}, "order_stat": {"normal": 0, "warn": 0, "over": 0}, "return_stat": {"customer": 0.0, "supplier": 0.0}, "insights": [{"title": "行政管理", "content": "未完成流程事项13项，数量偏高，建议逐项明确责任人与时限，优先清理积压，防范流程延误风险。"}, {"title": "应收账款", "content": "应收未收总额为0，无欠款客户，回款风险低；建议保持对账与催收机制，防止新增逾期。"}, {"title": "应付账款与支出", "content": "应付未付及未来30天预计支出均为0，短期无付款压力；建议维持资金计划，预留应急额度。"}, {"title": "订单执行与超限风险", "content": "订单超限统计均为0，无超120%上限订单；客户及供应商退货均为0，执行风险低，建议持续监控。"}]};
     
     async function sha256(str){
       const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
